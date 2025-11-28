@@ -1,14 +1,3 @@
-# SPDX-FileCopyrightText: Copyright (c) 2022-2023 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-# SPDX-License-Identifier: Apache-2.0
-
-output "private_subnet_ids" {
-  value = module.vpc.*.private_subnets
-}
-
-output "public_subnet_ids" {
-  value = module.vpc.*.public_subnets
-}
-
 output "nodes" {
   value = data.aws_instances.nodes.public_ips
 }
@@ -36,7 +25,7 @@ output "cluster_ca_certificate" {
 }
 
 output "kube_exec_api_version" {
-  value = "client.authentication.k8s.io/v1beta1"
+  value = "client.authentication.k8s.io/v1"
 }
 
 output "kube_exec_command" {
@@ -45,8 +34,6 @@ output "kube_exec_command" {
 
 output "kube_exec_args" {
   value = [
-    # "--profile",
-    # var.aws_profile,
     "eks",
     "get-token",
     "--region",

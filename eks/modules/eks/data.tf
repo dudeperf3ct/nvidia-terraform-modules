@@ -1,9 +1,3 @@
-# SPDX-FileCopyrightText: Copyright (c) 2022 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-# SPDX-License-Identifier: Apache-2.0
-
-data "aws_availability_zones" "available" {}
-data "aws_region" "current" {}
-
 data "aws_ami" "lookup" {
   most_recent = true
   owners      = local.ami_lookup.owners
@@ -27,3 +21,5 @@ data "aws_instances" "nodes" {
 data "aws_eks_cluster" "eks" {
   name = module.eks.cluster_id
 }
+
+data "aws_region" "current" {}
